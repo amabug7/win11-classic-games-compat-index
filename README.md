@@ -45,7 +45,7 @@ Classic PC Games Compatibility Index for Windows 10 / Windows 11.
 | 英雄无敌3：死亡阴影 | Win11 黑屏、闪退、分辨率不适配 | HD Mod / DDrawCompat | [单作页](https://oglink.cn/game/heroes-3-sod.html) |
 | 仙剑奇侠传98柔情版 | 全屏颜色异常、存档路径问题、速度过快 | 窗口化 + 帧率限制 | [单作页](https://oglink.cn/game/pal-98.html) |
 | 主题医院 | Win11 启动异常、语言与分辨率问题 | 开源引擎 [CorsixTH](https://github.com/CorsixTH/CorsixTH) | [单作页](https://oglink.cn/game/theme-hospital.html) |
-| 三国群英传7 | 窗口化、16 位色花屏、进战场卡顿、存档路径 | DDrawCompat + 路径与权限检查 | [排障记录](https://oglink.cn/game/sango-7.html) |
+| 三国群英传7 | 窗口化、16 位色花屏、进战场卡顿、存档路径 | DDrawCompat + 路径与权限检查 | [单作页](https://oglink.cn/game/sango-7.html) |
 
 ## 排查顺序建议
 
