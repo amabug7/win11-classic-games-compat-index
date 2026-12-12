@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Win10/Win11 经典老游戏兼容修复索引 | Classic PC Games Compatibility Index</title>
+<meta name="description" content="经典 PC 老游戏在 Windows 10/11 上的兼容问题排查索引：花屏、黑屏、闪退、乱码、窗口化、IPX 联机、输入法与存档权限，含 DirectDraw 兼容层（DDrawCompat / cnc-ddraw / dgVoodoo2）选型与单作排查记录。">
+<link rel="canonical" href="https://amabug7.github.io/win11-classic-games-compat-index/">
+<style>
+body{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;max-width:860px;margin:0 auto;padding:24px 16px 64px;line-height:1.7;color:#1a1a1a}
+h1{font-size:26px;line-height:1.35}h2{font-size:20px;margin-top:36px;border-bottom:1px solid #ddd;padding-bottom:6px}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{border:1px solid #ddd;padding:8px;text-align:left;vertical-align:top}
+a{color:#0b5cad}.note{background:#f6f8fa;border:1px solid #e1e4e8;border-radius:6px;padding:12px 16px}
+footer{margin-top:48px;color:#666;font-size:13px}
+</style>
+</head>
+<body>
+<h1>Win10/Win11 经典老游戏兼容修复索引</h1>
+<p>经典 PC 老游戏在 Windows 10/11 上常见的花屏、黑屏、闪退、乱码、窗口化、联机与存档问题，多数来自 DirectDraw 时代的渲染方式与现代系统之间的差异。本索引按「先判断症状属于哪一层，再选对应工具」的顺序整理排查路径，单作记录持续更新。完整文档见 <a href="https://github.com/amabug7/win11-classic-games-compat-index">GitHub 仓库</a> 与 <a href="https://gitee.com/oglink/win11-classic-games-compat-index">Gitee 镜像</a>。</p>
+
+<h2>排查顺序（先做这四步）</h2>
+<ol>
+<li><strong>确认症状层级</strong>：花屏/黑屏多为渲染层（DirectDraw），闪退多为系统组件或设备冲突，乱码多为代码页，存档丢失多为 UAC 权限与路径。</li>
+<li><strong>启用旧版组件</strong>：控制面板 → 程序和功能 → 启用或关闭 Windows 功能，勾选「旧版组件 → DirectPlay」，重启后复测。</li>
+<li><strong>DPI 缩放</strong>：程序属性 → 兼容性 → 更改高 DPI 设置，勾选「替代高 DPI 缩放行为」，执行者选「应用程序」。</li>
+<li><strong>再选兼容层</strong>：同一游戏只用一个 wrapper，不要叠加。DDrawCompat 适合原生窗口化与缩放，cnc-ddraw 适合红警2/尤里的复仇等 Westwood 引擎，dgVoodoo2 适合 Glide 与早期 Direct3D 游戏。</li>
+</ol>
+<p class="note">不确定自己电脑缺什么，可以先跑一次 <a href="https://oglink.cn/detect">OGlink 环境检测</a>（12 项：系统版本、DirectPlay、VC++ 运行库、显卡驱动等），再对照下面的单作记录排查。</p>
+
+<h2>经典 PC 游戏单作排查索引</h2>
+<table>
+<tr><th>游戏</th><th>常见症状</th><th>优先排查方向</th><th>记录</th></tr>
+<tr><td>红色警戒2 / 尤里的复仇</td><td>花屏、黑屏、FATAL String Manager 报错</td><td>cnc-ddraw、DPI 替代、管理员运行</td><td><a href="https://oglink.cn/game/red-alert-2-yuri.html">单作页</a></td></tr>
+<tr><td>帝国时代2 征服者</td><td>宽屏花屏、卡顿、颜色异常</td><td>DirectDraw 兼容层、分辨率设置</td><td><a href="https://oglink.cn/game/aoe2-conquerors.html">单作页</a></td></tr>
+<tr><td>魔兽争霸3</td><td>黑边、分辨率、启动闪退</td><td>注册表分辨率、OpenGL 模式</td><td><a href="https://oglink.cn/game/warcraft-3-tft.html">单作页</a></td></tr>
+<tr><td>暗黑破坏神2</td><td>全屏花屏、切屏卡死</td><td>窗口化、Glide wrapper</td><td><a href="https://oglink.cn/game/diablo-2-lod.html">单作页</a></td></tr>
+<tr><td>星际争霸</td><td>花屏、CD-ROM 报错、中文路径</td><td>兼容层、路径与防火墙检查</td><td><a href="https://oglink.cn/game/starcraft-bw.html">单作页</a></td></tr>
+<tr><td>三国群英传7</td><td>乱码、黑屏、闪退、16 位色花屏</td><td>Big5 代码页、窗口化、16 位色深</td><td><a href="https://oglink.cn/game/sango-7.html">单作页</a></td></tr>
+<tr><td>英雄无敌3</td><td>分辨率、窗口化、HD 模组冲突</td><td>HD Mod 设置、兼容层</td><td><a href="https://oglink.cn/game/heroes-3-sod.html">单作页</a></td></tr>
+<tr><td>仙剑奇侠传98</td><td>乱码、速度异常</td><td>代码页、帧率限制</td><td><a href="https://oglink.cn/game/pal-98.html">单作页</a></td></tr>
+<tr><td>主题医院</td><td>DOS 版运行、存档</td><td>CorsixTH 开源引擎</td><td><a href="https://oglink.cn/game/theme-hospital.html">单作页</a></td></tr>
+</table>
+
+<h2>通用主题文档</h2>
+<ul>
+<li><a href="https://github.com/amabug7/win11-classic-games-compat-index/blob/main/docs/compat-layers.md">DirectDraw 兼容层选型：DDrawCompat / cnc-ddraw / dgVoodoo2 / DxWnd</a></li>
+<li><a href="https://github.com/amabug7/win11-classic-games-compat-index/blob/main/docs/windows-basics.md">Windows 基础排查：DirectPlay、DPI、输入法、UAC 存档、IPX 联机</a></li>
+</ul>
+
+<h2>说明</h2>
+<p>本索引只整理 Windows 电脑上的兼容排查方法，不提供游戏本体下载。方法来自公开文档与社区经验，不同硬件与驱动版本下结果可能不同，请按顺序逐项复测，不要一次叠加多个兼容层。</p>
+<footer>维护：OGlink · <a href="https://oglink.cn">oglink.cn</a> · 仓库每 2–3 周更新一次</footer>
+</body>
+</html>
