@@ -1,0 +1,208 @@
+{
+  "schema_version": "1.0",
+  "updated_at": "2026-12-14",
+  "target_os": ["Windows 10", "Windows 11", "Windows 11 24H2"],
+  "source": "https://oglink.cn/games",
+  "games": [
+    {
+      "slug": "red-alert-2-yuri",
+      "title": "红色警戒2：尤里的复仇",
+      "category": "RTS",
+      "common_issues": ["黑屏有声", "FATAL String Manager", "24H2退出卡死", "局域网无房间"],
+      "recommended_tools": ["CnC-DDraw", "IPXWrapper"],
+      "guide_url": "https://oglink.cn/game/red-alert-2-yuri.html"
+    },
+    {
+      "slug": "warcraft-3-tft",
+      "title": "魔兽争霸Ⅲ：冰封王座",
+      "category": "RTS",
+      "common_issues": ["宽屏拉伸", "分辨率改不了", "过场黑屏", "打不了中文"],
+      "recommended_tools": ["Registry reswidth/resheight", "Legacy IME"],
+      "guide_url": "https://oglink.cn/game/warcraft-3-tft.html"
+    },
+    {
+      "slug": "aoe2-conquerors",
+      "title": "帝国时代2：征服者",
+      "category": "RTS",
+      "common_issues": ["无法打开", "256色花屏", "宽屏黑边", "局域网联机"],
+      "recommended_tools": ["UserPatch 1.5", "DDrawCompat"],
+      "guide_url": "https://oglink.cn/game/aoe2-conquerors.html"
+    },
+    {
+      "slug": "starcraft-bw",
+      "title": "星际争霸：母巢之战",
+      "category": "RTS",
+      "common_issues": ["切屏黑屏", "画面缩左上角", "CD-ROM提示", "宽屏拉伸"],
+      "recommended_tools": ["DDrawCompat", "IPXWrapper"],
+      "guide_url": "https://oglink.cn/game/starcraft-bw.html"
+    },
+    {
+      "slug": "cs-16",
+      "title": "反恐精英 CS 1.6",
+      "category": "FPS",
+      "common_issues": ["切D3D打不开", "小窗黑边", "无菜单", "准星发飘"],
+      "recommended_tools": ["OpenGL (-gl)", "GPU Aspect Scaling"],
+      "guide_url": "https://oglink.cn/game/cs-16.html"
+    },
+    {
+      "slug": "gta-vice-city",
+      "title": "GTA：罪恶都市",
+      "category": "ACT",
+      "common_issues": ["宽屏拉伸", "鼠标失灵", "倒车卡死", "读档闪退"],
+      "recommended_tools": ["SilentPatch", "WidescreenFixesPack", "30FPS Cap"],
+      "guide_url": "https://oglink.cn/game/gta-vice-city.html"
+    },
+    {
+      "slug": "diablo-2-lod",
+      "title": "暗黑破坏神2：毁灭之王",
+      "category": "RPG",
+      "common_issues": ["启动黑屏", "切屏卡顿", "宽屏拉伸", "帧速异常"],
+      "recommended_tools": ["Glide Wrapper (-3dfx)", "MaxFPS=60"],
+      "guide_url": "https://oglink.cn/game/diablo-2-lod.html"
+    },
+    {
+      "slug": "heroes-3-sod",
+      "title": "英雄无敌3：死亡阴影",
+      "category": "SLG",
+      "common_issues": ["启动黑屏", "花屏", "分辨率异常", "窗口化"],
+      "recommended_tools": ["HD Mod", "16-bit Color"],
+      "guide_url": "https://oglink.cn/game/heroes-3-sod.html"
+    },
+    {
+      "slug": "sango-7",
+      "title": "三国群英传7",
+      "category": "SLG",
+      "common_issues": ["界面方块乱码", "启动黑屏闪退", "窗口化"],
+      "recommended_tools": ["Big5 Codepage", "16-bit Color", "DDraw"],
+      "guide_url": "https://oglink.cn/game/sango-7.html"
+    },
+    {
+      "slug": "sango-2",
+      "title": "三国群英传2",
+      "category": "SLG",
+      "common_issues": ["闪退", "256色花屏", "全屏黑边", "繁体乱码"],
+      "recommended_tools": ["DDrawCompat", "Big5 Codepage"],
+      "guide_url": "https://oglink.cn/game/sango-2.html"
+    },
+    {
+      "slug": "sanguo-caocao",
+      "title": "三国志曹操传",
+      "category": "SLG",
+      "common_issues": ["速度过快", "鼠标点不准", "画面拉扁"],
+      "recommended_tools": ["FPS Cap", "DPI Override"],
+      "guide_url": "https://oglink.cn/game/sanguo-caocao.html"
+    },
+    {
+      "slug": "pal-98",
+      "title": "仙剑奇侠传98柔情篇",
+      "category": "RPG",
+      "common_issues": ["256色花屏", "乱码", "走位过快", "VirtualStore存档丢失"],
+      "recommended_tools": ["dgVoodoo2", "DxWnd"],
+      "guide_url": "https://oglink.cn/game/pal-98.html"
+    },
+    {
+      "slug": "pal-3",
+      "title": "仙剑奇侠传三",
+      "category": "RPG",
+      "common_issues": ["点开始没反应", "3D花屏", "过场黑屏", "存档丢失"],
+      "recommended_tools": ["dgVoodoo2 D3D8.dll", "Video Codec"],
+      "guide_url": "https://oglink.cn/game/pal-3.html"
+    },
+    {
+      "slug": "sword-3-tian",
+      "title": "轩辕剑3外传：天之痕",
+      "category": "RPG",
+      "common_issues": ["无法运行", "最小化黑屏", "花屏弹窗", "存档不见"],
+      "recommended_tools": ["dgVoodoo2", "16-bit Color"],
+      "guide_url": "https://oglink.cn/game/sword-3-tian.html"
+    },
+    {
+      "slug": "jxqy-2",
+      "title": "剑侠情缘2",
+      "category": "RPG",
+      "common_issues": ["过场动画黑屏", "无声", "256色花屏"],
+      "recommended_tools": ["Video Codec", "dgVoodoo2"],
+      "guide_url": "https://oglink.cn/game/jxqy-2.html"
+    },
+    {
+      "slug": "wlqxz",
+      "title": "武林群侠传",
+      "category": "RPG",
+      "common_issues": ["打不开", "窗口化", "无声", "乱码变速"],
+      "recommended_tools": ["Big5 Codepage", "FPS Cap"],
+      "guide_url": "https://oglink.cn/game/wlqxz.html"
+    },
+    {
+      "slug": "prince-qin",
+      "title": "秦殇",
+      "category": "RPG",
+      "common_issues": ["宽屏花屏", "界面乱码", "速度异常"],
+      "recommended_tools": ["dgVoodoo2", "Big5 Codepage", "FPS Cap"],
+      "guide_url": "https://oglink.cn/game/prince-qin.html"
+    },
+    {
+      "slug": "jyqxz",
+      "title": "金庸群侠传（1996 DOS）",
+      "category": "RPG",
+      "common_issues": ["64位系统无法运行", "乱码", "无声", "速度异常"],
+      "recommended_tools": ["DOSBox"],
+      "guide_url": "https://oglink.cn/game/jyqxz.html"
+    },
+    {
+      "slug": "rich-4",
+      "title": "大富翁4",
+      "category": "SIM",
+      "common_issues": ["双击闪退", "256色花屏", "存档消失", "繁体乱码"],
+      "recommended_tools": ["DDrawCompat", "16-bit Color"],
+      "guide_url": "https://oglink.cn/game/rich-4.html"
+    },
+    {
+      "slug": "theme-hospital",
+      "title": "主题医院",
+      "category": "SIM",
+      "common_issues": ["16位程序不兼容", "闪退", "花屏"],
+      "recommended_tools": ["CorsixTH"],
+      "guide_url": "https://oglink.cn/game/theme-hospital.html"
+    },
+    {
+      "slug": "meteor-907",
+      "title": "流星蝴蝶剑 9.07",
+      "category": "ACT",
+      "common_issues": ["打不开", "闪退回桌面", "输入法卡顿", "鼠标飘移"],
+      "recommended_tools": ["Compatibility Mode", "English IME"],
+      "guide_url": "https://oglink.cn/game/meteor-907.html"
+    },
+    {
+      "slug": "commandos-2",
+      "title": "盟军敢死队2：勇往直前",
+      "category": "SLG",
+      "common_issues": ["启动黑屏", "动作过快", "高分辨率错位", "存档权限"],
+      "recommended_tools": ["Resolution Patch", "FPS Cap"],
+      "guide_url": "https://oglink.cn/game/commandos-2.html"
+    },
+    {
+      "slug": "delta-force",
+      "title": "三角洲特种部队",
+      "category": "FPS",
+      "common_issues": ["无声", "乱码", "速度异常"],
+      "recommended_tools": ["Audio Channel Fix", "FPS Cap"],
+      "guide_url": "https://oglink.cn/game/delta-force.html"
+    },
+    {
+      "slug": "nfs-5-porsche",
+      "title": "极品飞车5：保时捷之旅",
+      "category": "RAC",
+      "common_issues": ["宽屏拉扁", "UI过小", "黑屏花屏"],
+      "recommended_tools": ["Widescreen Patch", "dgVoodoo2"],
+      "guide_url": "https://oglink.cn/game/nfs-5-porsche.html"
+    },
+    {
+      "slug": "fate-dragon",
+      "title": "傲世三国",
+      "category": "RTS",
+      "common_issues": ["花屏", "宽屏拉伸", "存档丢失"],
+      "recommended_tools": ["dgVoodoo2", "DEP Exception"],
+      "guide_url": "https://oglink.cn/game/fate-dragon.html"
+    }
+  ]
+}

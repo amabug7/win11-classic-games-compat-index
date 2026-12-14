@@ -1,74 +1,80 @@
-# Win11 经典老游戏兼容修复与排查索引
+# Win10 / Win11 经典老游戏兼容修复索引（Classic Games Compatibility Index）
 
-Classic PC Games Compatibility Index for Windows 10 / Windows 11.
+面向 Windows 10 / Windows 11（含 24H2）玩家的经典 PC / DOS 老游戏实测兼容索引表。按「典型故障 → 推荐兼容层 / 社区引擎 → 排查要点 → 完整分步方案」整理，不提供盗版镜像、破解补丁或序列号，专注**运行环境与图形/输入/联机兼容排障**。
 
-这个仓库整理 1995–2005 年间经典 PC 游戏在 Windows 10 / Windows 11 上常见的启动与运行问题：黑屏、花屏、颜色错乱、画面拉伸、切屏卡死、局域网搜不到房、存档消失、输入法冲突等，并按症状给出兼容层选型和排查顺序。
+> 在线环境快速排查与运行库检测：[OGlink 系统环境检测](https://oglink.cn/detect) ｜ 完整方案库：[OGlink 老游戏修复站](https://oglink.cn/games)
 
-> 适用范围：仅面向 Windows 电脑（Windows 10 / Windows 11）上的运行环境排查。本仓库只收录文字文档与索引链接，不托管任何游戏文件、游戏镜像或第三方二进制程序。文中提到的兼容工具请到其官方页面获取。
+---
 
-## 先做 3 项基础检查
+## 一、核心兼容层与工具速查
 
-很多"打不开"并不是游戏本身坏了，而是系统环境。动手换兼容层之前，先确认：
+在动手修改兼容模式前，先分清问题属于「图形渲染」「局域网协议」「系统代码页」还是「16 位程序架构」：
 
-1. **安装路径**：游戏目录不要放在 `C:\Program Files` 或带中文、空格的路径下。UAC 的 VirtualStore 重定向会让存档和配置文件写到别处，表现为"存档消失、设置不生效"。建议放在 `D:\Games\<游戏名>` 这类纯英文短路径。细节见 [docs/windows-basics.md](docs/windows-basics.md)。
-2. **旧版组件**：不少老游戏依赖 DirectPlay。Windows 10/11 默认不启用，需要在「启用或关闭 Windows 功能 → 旧版组件」里手动打开 DirectPlay。
-3. **显示设置**：先确认系统缩放（DPI）与游戏分辨率的关系。4K 屏 150% 缩放下，老游戏常见的"画面拉扁、鼠标点不准"多半源于此，可在游戏 exe 的兼容性设置里勾选「替代高 DPI 缩放行为 → 应用程序」再对比。
-
-想先快速定位是系统环境还是游戏本身的问题，可以用 [OGlink 环境检测](https://oglink.cn/detect) 做一次在线体检（浏览器本地检测，覆盖系统版本、分辨率、DPI 缩放、颜色深度等 12 项基础指标），再回到下面的索引对症排查。
-
-## 症状 → 兼容层快速选型
-
-| 症状 | 常见原因 | 优先尝试 |
-|---|---|---|
-| 黑屏有声音、Alt+Tab 切屏卡死 | DirectDraw 全屏独占与现代桌面合成冲突 | [DDrawCompat](https://github.com/narzoul/DDrawCompat) 或 [cnc-ddraw](https://github.com/FunkyFr3sh/cnc-ddraw)（西木系游戏） |
-| 花屏、颜色错乱（紫绿条纹） | 8/16 位色深调色板在新显卡驱动下失效 | DDrawCompat；或先切窗口化验证 |
-| Glide 游戏打不开 / 画面异常 | 现代显卡不再支持 3dfx Glide | [dgVoodoo2](https://dege.freeweb.hu/dgVoodoo2/) 的 Glide 包装 |
-| Direct3D 3–9 老游戏黑屏、贴图错误 | 旧版 Direct3D 接口与新驱动不兼容 | dgVoodoo2 的 DirectX 包装 |
-| 只能全屏、想窗口化运行 | 游戏本身不支持窗口模式 | [DxWnd](https://sourceforge.net/projects/dxwnd/) |
-| 局域网搜不到房 / IPX 联机失效 | Windows Vista 起已移除 IPX/SPX 协议 | [IPXWrapper](https://github.com/solemnwarning/ipxwrapper)（IPX over UDP） |
-| 输入法打不出字 / 一打字就卡 | 新版微软拼音与老游戏输入框冲突 | 开启「使用以前版本的微软拼音输入法」，见 [docs/windows-basics.md](docs/windows-basics.md) |
-| 存档消失 / 设置重启就还原 | 游戏装在 Program Files，写入被 UAC 重定向 | 换到非系统盘英文路径，或以管理员身份运行一次对比 |
-
-各兼容层的适用边界与"不要混放多套 DLL"的原则，见 [docs/compat-layers.md](docs/compat-layers.md)。
-
-## 经典 PC 游戏单作排查索引
-
-每款游戏列出在 Win10/Win11 上最高频的症状与首选排查方向，深度步骤见链接的单作页面。
-
-| 游戏 | 高频症状 | 首选方向 | 深度排查 |
+| 工具 / 引擎 | 适用底层接口 / 场景 | 典型解决故障 | 详细指南 |
 |---|---|---|---|
-| 红色警戒2 / 尤里的复仇 | Win11 黑屏有声音、切屏卡死、运行卡顿 | cnc-ddraw 渲染 + 单核亲和性 | [单作页](https://oglink.cn/game/red-alert-2-yuri.html) |
-| 魔兽争霸3：冰封王座 | Win11 频繁闪退、画面黑边拉伸、局域网搜不到房 | -window 窗口化对比、宽屏补丁、IPXWrapper | [单作页](https://oglink.cn/game/warcraft-3-tft.html) |
-| 帝国时代2：征服者 | Win11 草地花屏、画面拉扁、闪退 | UserPatch + DirectDraw 渲染器切换 | [单作页](https://oglink.cn/game/aoe2-conquerors.html) |
-| 星际争霸：母巢之战 | Win10/11 画面花屏、颜色错乱、切屏后黑屏 | DDrawCompat / 窗口化 | [单作页](https://oglink.cn/game/starcraft-bw.html) |
-| 暗黑破坏神2：毁灭之王 | 全屏花屏、切屏卡死、高分辨率下画面过小 | Glide 包装（dgVoodoo2）或 -w 窗口化 | [单作页](https://oglink.cn/game/diablo-2-lod.html) |
-| 英雄无敌3：死亡阴影 | Win11 黑屏、闪退、分辨率不适配 | HD Mod / DDrawCompat | [单作页](https://oglink.cn/game/heroes-3-sod.html) |
-| 仙剑奇侠传98柔情版 | 全屏颜色异常、存档路径问题、速度过快 | 窗口化 + 帧率限制 | [单作页](https://oglink.cn/game/pal-98.html) |
-| 主题医院 | Win11 启动异常、语言与分辨率问题 | 开源引擎 [CorsixTH](https://github.com/CorsixTH/CorsixTH) | [单作页](https://oglink.cn/game/theme-hospital.html) |
-| 三国群英传7 | 窗口化、16 位色花屏、进战场卡顿、存档路径 | DDrawCompat + 路径与权限检查 | [单作页](https://oglink.cn/game/sango-7.html) |
+| **CnC-DDraw** | DirectDraw（西木引擎优先） | 红警2 / 尤里的复仇黑屏有声、24H2 退出卡死、切屏花屏 | [兼容层选型指南](https://oglink.cn/news/oldgame-compat-layer-select-guide) |
+| **DDrawCompat** | DirectDraw 1–7（2D 经典） | 256 色花屏、紫屏绿屏、Alt+Tab 切屏黑屏、帧速异常 | [花屏/色彩异常修复](https://oglink.cn/faq/4.html) |
+| **dgVoodoo2** | DirectDraw / D3D 1–9 / Glide | 3D 场景花屏、高分辨率缩放、D3D8 启动崩溃 | [dgVoodoo2 配置教程](https://oglink.cn/faq/16.html) |
+| **IPXWrapper** | 旧版 IPX/SPX 局域网协议 | 红警2 / 星际1 / 帝国2 局域网建房看不到房间 | [IPXWrapper 四步分流](https://oglink.cn/news/oldgame-lan-ipxwrapper) |
+| **DOSBox / js-dos** | 16 位 DOS 实模式游戏 | 64 位 Win11 无法直接运行 1990s DOS 经典作 | [金庸群侠传 DOSBox 配置](https://oglink.cn/game/jyqxz.html) |
+| **CorsixTH** | 《主题医院》开源重制引擎 | 16 位原版无法启动、高清分辨率与简体中文支持 | [主题医院 CorsixTH 教程](https://oglink.cn/game/theme-hospital.html) |
 
-## 排查顺序建议
+更多底层原理与 DLL 放置规范见 [`guides/compat-layers.md`](guides/compat-layers.md)。
 
-1. 先做上面的 3 项基础检查（路径、DirectPlay、DPI）。
-2. 用窗口化模式启动一次：窗口化正常、全屏异常，问题基本锁定在图形兼容层。
-3. 一次只引入一套兼容层，确认有效后再叠加其他调整；无效就撤掉，避免多套 DLL 互相打架。
-4. 联机问题先分清是 IPX 协议缺失还是防火墙/网段问题，再决定是否上 IPXWrapper。
+---
 
-## 致谢：上游项目
+## 二、25 款高频经典 PC / DOS 游戏 Win11 实测索引
 
-本索引的方法论建立在这些长期维护的社区项目之上，感谢作者们：
+### 1. 即时战略 / 策略战棋（RTS / SLG）
 
-- [DDrawCompat](https://github.com/narzoul/DDrawCompat) — DirectDraw 兼容层（开源）
-- [cnc-ddraw](https://github.com/FunkyFr3sh/cnc-ddraw) — 面向西木系等 DirectDraw 游戏的渲染包装（开源）
-- [dgVoodoo2](https://dege.freeweb.hu/dgVoodoo2/) — Glide / DirectX 图形包装（作者 Dege 维护的免费软件）
-- [DxWnd](https://sourceforge.net/projects/dxwnd/) — 窗口化与兼容性工具（开源）
-- [IPXWrapper](https://github.com/solemnwarning/ipxwrapper) — IPX/SPX over UDP 局域网联机（开源）
-- [CorsixTH](https://github.com/CorsixTH/CorsixTH) — 主题医院开源引擎（开源）
+| 游戏名称 | 高频 Win10/Win11 故障 | 首选修复路径 | 实测分步方案 |
+|---|---|---|---|
+| **红色警戒2：尤里的复仇** | 黑屏有声、`FATAL String Manager`、24H2 退出卡死、局域网无房间 | `CnC-DDraw` + 高 DPI 替代 + `IPXWrapper` | [查看方案](https://oglink.cn/game/red-alert-2-yuri.html) |
+| **魔兽争霸Ⅲ：冰封王座** | 分辨率改不了、宽屏拉伸、过场黑屏、游戏内打不了中文 | 显卡纵横比 + 注册表 `reswidth/resheight` + 微软拼音兼容 | [查看方案](https://oglink.cn/game/warcraft-3-tft.html) · [中文输入修复](https://oglink.cn/faq/24.html) |
+| **帝国时代2：征服者** | 无法打开、256 色花屏、1080P/2K 宽屏黑边、局域网联机 | `UserPatch 1.5` + DirectDraw 渲染补丁 | [查看方案](https://oglink.cn/game/aoe2-conquerors.html) |
+| **星际争霸：母巢之战** | 切屏黑屏、画面缩左上角、提示 CD-ROM、宽屏拉伸 | `DDrawCompat` + `-full` + `IPXWrapper` | [查看方案](https://oglink.cn/game/starcraft-bw.html) |
+| **英雄无敌3：死亡阴影** | 启动黑屏、花屏、分辨率异常、窗口化 | HD 高清补丁渲染层 + 16 位色深 + 注册表键值 | [查看方案](https://oglink.cn/game/heroes-3-sod.html) |
+| **三国群英传7** | 界面方块字乱码、启动黑屏闪退、窗口化运行 | Big5 代码页 + 16 位色深 + DirectDraw 渲染层 | [查看方案](https://oglink.cn/game/sango-7.html) |
+| **三国群英传2** | 开始游戏闪退、256 色花屏、全屏黑边、繁体乱码 | DirectDraw 补丁 + Big5 代码页 + 窗口化 | [查看方案](https://oglink.cn/game/sango-2.html) |
+| **三国志曹操传** | 移动速度过快、鼠标点不准、宽屏画面拉扁 | 限帧 + DPI 坐标修正 + 保持纵横比缩放 | [查看方案](https://oglink.cn/game/sanguo-caocao.html) |
+| **傲世三国** | 兼容模式冲突、花屏渲染、显卡拉伸、存档丢失 | `dgVoodoo2` + DEP 例外 + `VirtualStore` 排查 | [查看方案](https://oglink.cn/game/fate-dragon.html) |
+| **盟军敢死队2：勇往直前** | 启动黑屏、动作速度过快、1024×768 错位、存档写不进 | 高分辨率补丁 + 限帧 + `VirtualStore` 权限 | [查看方案](https://oglink.cn/game/commandos-2.html) |
 
-## 参与补充
+### 2. 动作 / 射击 / 竞速（ACT / FPS / RAC）
 
-遇到索引里没有的游戏或症状，欢迎按 [CONTRIBUTING.md](CONTRIBUTING.md) 的模板提 Issue 或 PR：系统版本、游戏名、具体症状、你验证有效的方案。
+| 游戏名称 | 高频 Win10/Win11 故障 | 首选修复路径 | 实测分步方案 |
+|---|---|---|---|
+| **反恐精英 CS 1.6** | 切 D3D 打不开、进游戏无菜单、小窗黑边、准星发飘 | `-gl` OpenGL 启动参数 + 显卡缩放 + 原始鼠标输入 | [查看方案](https://oglink.cn/game/cs-16.html) |
+| **GTA：罪恶都市** | 宽屏拉伸、鼠标无法转视角、倒车卡死、读档闪退 | `SilentPatch` + `WidescreenFixesPack` + 30 帧锁帧 + DEP | [查看方案](https://oglink.cn/game/gta-vice-city.html) |
+| **流星蝴蝶剑 9.07** | 启动打不开、进场闪退回桌面、输入法卡顿、鼠标飘移 | 兼容档位 + 切换英文输入法 + 渲染层分流 | [查看方案](https://oglink.cn/game/meteor-907.html) |
+| **三角洲特种部队** | 进游戏无声、界面乱码、画面速度异常 | 音频通道 + 代码页 + 限帧渲染三层排查 | [查看方案](https://oglink.cn/game/delta-force.html) |
+| **极品飞车5：保时捷之旅** | 宽屏补丁仍拉扁、UI 过小、黑屏花屏 | 宽屏比例补丁 + `dgVoodoo2` 渲染层 | [查看方案](https://oglink.cn/game/nfs-5-porsche.html) |
 
-## 许可
+### 3. 角色扮演 / 模拟经营（RPG / SIM）
 
-文档内容以 [MIT License](LICENSE) 发布。文中游戏名称归各自权利方所有，本仓库与游戏发行方无关联。
+| 游戏名称 | 高频 Win10/Win11 故障 | 首选修复路径 | 实测分步方案 |
+|---|---|---|---|
+| **暗黑破坏神2：毁灭之王** | 启动黑屏、切屏卡顿、宽屏拉伸、帧速异常 | Glide 包装器（`-3dfx`）+ `MaxFPS=60` 锁帧 | [查看方案](https://oglink.cn/game/diablo-2-lod.html) |
+| **仙剑奇侠传98柔情篇** | 256 色花屏、中文乱码、走位过快、存档消失 | `dgVoodoo2` / `DxWnd` 窗口化 + `VirtualStore` 存档路径 | [查看方案](https://oglink.cn/game/pal-98.html) |
+| **仙剑奇侠传三** | 点开始没反应、3D 花屏、过场动画黑屏、存档丢失 | `dgVoodoo2` `D3D8.dll` + 视频解码器 + `VirtualStore` | [查看方案](https://oglink.cn/game/pal-3.html) |
+| **轩辕剑3外传：天之痕** | 启动无反应、最小化黑屏、花屏弹窗、存档不见 | 16 位色深 + 片头解码器 + `dgVoodoo2` + `VirtualStore` | [查看方案](https://oglink.cn/game/sword-3-tian.html) |
+| **剑侠情缘2** | 过场动画黑屏、无法播放、无声、256 色花屏 | 系统解码器 + `dgVoodoo2` 分离排查 + 16 位色 | [查看方案](https://oglink.cn/game/jxqy-2.html) |
+| **武林群侠传** | 打不开、窗口化失败、无声、乱码与变速异常 | 音频通道 + 代码页 + 限帧变速三层排查 | [查看方案](https://oglink.cn/game/wlqxz.html) |
+| **秦殇** | 宽屏花屏、界面乱码、人物移动速度异常 | 渲染包装层 + 分辨率比例 + 代码页 + 限帧 | [查看方案](https://oglink.cn/game/prince-qin.html) |
+| **金庸群侠传（1996 DOS）** | 64 位系统无法运行、乱码、无声、速度过快 | `DOSBox`（`dos/声卡/cpu/sdl` 四节配置） | [查看方案](https://oglink.cn/game/jyqxz.html) |
+| **大富翁4** | 双击闪退、256 色花屏、存档清空、繁体乱码 | 纯英文路径 + 16 位色深 + `DDrawCompat` + `VirtualStore` | [查看方案](https://oglink.cn/game/rich-4.html) |
+| **主题医院** | 16 位程序不兼容、闪退、花屏、分辨率过低 | 开源引擎 `CorsixTH` 挂载 `HOSP` 数据目录 | [查看方案](https://oglink.cn/game/theme-hospital.html) |
+
+---
+
+## 三、仓库结构
+
+- `README.md`：全量经典游戏 Win10/Win11 兼容速查总表
+- `guides/compat-layers.md`：DirectDraw / D3D8 / Glide / IPX / DOSBox 兼容层选型与 DLL 放置规范
+- `data/compat-index.json`：结构化 JSON 兼容数据集，便于脚本检索或二次集成
+
+## 四、贡献与反馈
+
+欢迎提交 Issue 或 PR 补充你在 Windows 10 / Windows 11（请注明系统版本号如 `23H2` / `24H2`、显卡型号及实测有效的补丁参数）下的排障经验。请勿在 Issue 或 PR 中附带游戏本体下载链接、破解补丁或序列号。
+
+License: MIT
